@@ -1,0 +1,26 @@
+{
+  "_note": "샘플 여행 상품입니다. 실서비스에서는 마이리얼트립 상품 DB로 대체합니다.",
+  "products": [
+    {
+      "id": "osaka-3n",
+      "destination": "오사카",
+      "nights": 3,
+      "flight_price_krw": 240000,
+      "depart_date": "2026-09-24"
+    },
+    {
+      "id": "danang-4n",
+      "destination": "다낭",
+      "nights": 4,
+      "flight_price_krw": 310000,
+      "depart_date": "2026-05-21"
+    },
+    {
+      "id": "paris-6n",
+      "destination": "파리",
+      "nights": 6,
+      "flight_price_krw": 890000,
+      "depart_date": "2026-10-08"
+    }
+  ]
+}

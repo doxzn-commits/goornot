@@ -1,0 +1,23 @@
+{
+  "_note": "샘플/추정 데이터입니다. 실서비스에서는 마이리얼트립 상품 DB와 럭키글라이드 가격 데이터로 대체합니다.",
+  "cities": {
+    "오사카": {
+      "nightly_lodging_krw": 140000,
+      "daily_food_krw": 55000,
+      "daily_transport_krw": 15000,
+      "daily_admission_krw": 30000
+    },
+    "다낭": {
+      "nightly_lodging_krw": 90000,
+      "daily_food_krw": 35000,
+      "daily_transport_krw": 12000,
+      "daily_admission_krw": 25000
+    },
+    "파리": {
+      "nightly_lodging_krw": 220000,
+      "daily_food_krw": 85000,
+      "daily_transport_krw": 25000,
+      "daily_admission_krw": 55000
+    }
+  }
+}
