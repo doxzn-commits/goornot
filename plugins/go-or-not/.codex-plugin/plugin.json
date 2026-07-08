@@ -1,7 +1,7 @@
 {
   "name": "go-or-not",
   "version": "0.1.0",
-  "description": "여행 상품의 예약 망설임을 데이터로 해체해 Go/Not-yet 결심을 돕는 Codex 플러그인.",
+  "description": "떠나고 싶은 마음이 예약까지 가도록 마지막 현실 브레이크 하나를 치우는 Codex 플러그인.",
   "author": {
     "name": "doxzn-commits"
   },
@@ -16,8 +16,8 @@
   "skills": "./skills/",
   "interface": {
     "displayName": "Go or Not",
-    "shortDescription": "여행 예약 전 망설임 하나를 숫자로 확인합니다.",
-    "longDescription": "Go or Not은 여행 상품의 총비용, 연차, 가격 맥락, 동행 공유 카드 중 한 가지 브레이크를 스크립트 기반 숫자로 해체하고 Go 또는 Not-yet 결론을 기록합니다.",
+    "shortDescription": "예약 직전의 마지막 현실 브레이크 하나를 치웁니다.",
+    "longDescription": "Go or Not은 이미 떠나고 싶은 사용자가 돈, 연차, 동행, 타이밍 때문에 이탈하지 않도록 한 가지 브레이크만 숫자로 확인하고 Go 또는 Not-yet 재소환 조건으로 남깁니다.",
     "developerName": "doxzn-commits",
     "category": "Productivity",
     "capabilities": [
@@ -25,8 +25,8 @@
       "Write"
     ],
     "defaultPrompt": [
-      "$go-or-not 오사카 상품이 지금 갈 만한지 총비용 기준으로 봐줘.",
-      "$go-or-not 2026-09 출발 3박 여행을 연차 기준으로 봐줘."
+      "$go-or-not osaka-3n",
+      "$go-or-not osaka-3n 1 90"
     ],
     "brandColor": "#0EA5A6"
   }

@@ -1,70 +1,125 @@
 # Go or Not 3분 데모 시나리오
 
-## 1. 설치 확인
+## 데모 한 문장
 
-Codex 앱의 Plugins 화면에서 marketplace `Personal`의 `go-or-not`을 설치한다. 플러그인 본체는 `plugins/go-or-not`에 있다.
+Go or Not은 여행지를 추천하는 AI가 아니라, 이미 떠나고 싶은 사용자가 예약 직전 현실 조건 때문에 이탈하지 않도록 마지막 브레이크 하나를 치우는 전환 플러그인이다.
 
-## 2. 돈 브레이크
+## 0:00 - 여행은 이미 시작됐다
+
+심사위원에게 이렇게 시작한다.
+
+```text
+사용자는 이미 오사카 3박4일 상품 상세까지 왔습니다.
+떠나고 싶은 마음은 생겼습니다.
+문제는 추천이 아니라 예약 버튼 앞의 현실 브레이크입니다.
+```
+
+목업을 연다.
+
+```text
+demo/product_detail_layer.html
+```
+
+## 0:30 - Last-Mile Booking Assistant
+
+화면의 Decision Layer를 보여준다.
+
+```text
+떠나고 싶은 마음은 충분해 보여요.
+예약을 막는 게 하나 있다면 뭐예요?
+
+1 돈  2 연차  3 동행  4 타이밍
+
+답장 예시: 1 90
+```
+
+강조할 말:
+
+```text
+체크리스트 10개를 펼치지 않습니다.
+브레이크 하나만 치웁니다.
+Codex 안에서는 타이핑을 줄여야 하므로 숫자로 답하게 합니다.
+```
+
+## 1:00 - 돈 브레이크 해체
 
 사용자:
 
 ```text
-$go-or-not osaka-3n 상품이 예산 90만원 안에 가능한지 봐줘.
+1 90
 ```
 
-Codex:
+실행:
 
 ```text
 python scripts/cost_calculator.py --product osaka-3n --budget 900000
 ```
 
-결과에서 총액, 1일 환산, 예산 초과분, 1박 축소 시 절감액을 보여준다. 구매를 권하지 않고 Go/Not-yet 선택만 묻는다.
+보여줄 메시지:
 
-## 3. 연차 브레이크
+```text
+총액은 1,166,000원이고 예산보다 266,000원 높습니다.
+1박 줄이면 902,000원까지 내려갑니다.
+Go를 권하지 않고, 예약 판단을 막는 현실 조건만 보여줍니다.
+```
+
+## 1:35 - 동행 카드
 
 사용자:
 
 ```text
-2026년 9월에 3박 여행이면 연차를 얼마나 써야 해?
+3 오늘 밤까지 같이 갈지 답줘.
 ```
 
-Codex:
+실행:
 
 ```text
-python scripts/leave_simulator.py --start 2026-09 --nights 3
+python scripts/companion_card.py --product osaka-3n --ask "오늘 밤까지 같이 갈지 답줘."
 ```
 
-연차가 가장 적게 드는 출발일 상위 3개를 보여준다.
+보여줄 메시지:
 
-## 4. 타이밍 브레이크
+```text
+[동행 결정 카드]
+오사카 3박 4일 같이 갈지 봐줘.
+- 출발일: 2026-09-24
+- 예상 총비용: 1,166,000원 / 1일 291,500원
+- 현재 가격 위치: 180일 기준 19.4백분위, 최근 30일 하락
+- 답해줄 것: 오늘 밤까지 같이 갈지 답줘.
+```
+
+## 2:05 - Not-yet을 전환 자산으로 저장
 
 사용자:
 
 ```text
-paris-6n 현재 가격이 과거 대비 어느 정도야?
+2 항공권 19만원 이하
 ```
 
-Codex:
-
-```text
-python scripts/price_context.py --product paris-6n
-```
-
-180일 백분위, 최저/중앙/최고, 최근 30일 추세만 보여준다. 예측이나 구매 권유는 하지 않는다.
-
-## 5. Not-yet 저장
-
-사용자:
-
-```text
-Not-yet. 항공권이 19만원 이하가 되면 다시 볼래.
-```
-
-Codex:
+실행:
 
 ```text
 python scripts/decision_log.py add --product osaka-3n --decision not_yet --reason "항공권 예산 초과" --recall_condition "항공권 19만원 이하"
 python scripts/decision_log.py list
+python scripts/decision_log.py stats
 ```
 
-결심 데이터가 저장되고 다시 조회된다.
+보여줄 메시지:
+
+```text
+그냥 이탈하면 이유를 모릅니다.
+Go or Not은 Not-yet 이유와 재소환 조건을 남깁니다.
+조건 충족 시 재노출: 항공권 19만원 이하
+```
+
+## 2:45 - KPI 연결
+
+마무리:
+
+```text
+Go or Not의 KPI는 추천 만족도가 아니라 예약률입니다.
+상품 상세 이탈 감소, Go 선택률, 예약 버튼 클릭률, Not-yet 조건 충족 후 재방문 예약률을 봅니다.
+
+여행 욕구를 더 이성적으로 만들지 않습니다.
+이미 생긴 여행 욕구가 현실 브레이크 때문에 죽지 않게 합니다.
+```

@@ -1,0 +1,96 @@
+{
+  "_note": "데모용 조합 카탈로그입니다. 투어/티켓 가격은 2026-07-08 마이리얼트립 공개 홈 화면에 표시된 후쿠오카 상품가를 수동 기록했습니다. 항공/숙박 가격은 공식 DB/API 연결 전 데모 입력값입니다.",
+  "_source": {
+    "url": "https://www.myrealtrip.com/",
+    "observed_at": "2026-07-08",
+    "scraper": false
+  },
+  "templates": [
+    {
+      "id": "fukuoka-1n",
+      "destination": "후쿠오카",
+      "nights": 1,
+      "days": 2,
+      "leave_days_required": 1,
+      "flight_krw": 150000,
+      "lodging_per_night_krw": 60000,
+      "source": "demo_input_until_official_feed"
+    },
+    {
+      "id": "fukuoka-2n",
+      "destination": "후쿠오카",
+      "nights": 2,
+      "days": 3,
+      "leave_days_required": 1,
+      "flight_krw": 165000,
+      "lodging_per_night_krw": 60000,
+      "source": "demo_input_until_official_feed"
+    }
+  ],
+  "items": [
+    {
+      "id": "fukuoka-subway-pass",
+      "destination": "후쿠오카",
+      "kind": "transport",
+      "title": "[후쿠오카 공항 수령] 후쿠오카 지하철 패스 1일권",
+      "price_krw": 3313,
+      "source_url": "https://www.myrealtrip.com/"
+    },
+    {
+      "id": "fukuoka-green-pass",
+      "destination": "후쿠오카",
+      "kind": "transport",
+      "title": "후쿠오카 시내 1일 자유승차권 (그린패스)",
+      "price_krw": 5697,
+      "source_url": "https://www.myrealtrip.com/"
+    },
+    {
+      "id": "fukuoka-tower",
+      "destination": "후쿠오카",
+      "kind": "ticket",
+      "title": "[즉시확정] 후쿠오카 타워 전망대 입장권",
+      "price_krw": 1671,
+      "source_url": "https://www.myrealtrip.com/"
+    },
+    {
+      "id": "fukuoka-marine-world",
+      "destination": "후쿠오카",
+      "kind": "ticket",
+      "title": "후쿠오카 마린월드 우미노나카미치 수족관 입장권",
+      "price_krw": 11873,
+      "source_url": "https://www.myrealtrip.com/"
+    },
+    {
+      "id": "fukuoka-itoshima-halfday",
+      "destination": "후쿠오카",
+      "kind": "tour",
+      "title": "[1명부터출발확정] 후쿠오카 이토시마 반나절 하프데이 버스투어 대형버스 한국인가이드",
+      "price_krw": 28900,
+      "source_url": "https://www.myrealtrip.com/"
+    },
+    {
+      "id": "fukuoka-yufuin-bus",
+      "destination": "후쿠오카",
+      "kind": "tour",
+      "title": "[여행한그릇] 다자이후·유후인·벳푸 버스투어",
+      "price_krw": 39000,
+      "source_url": "https://www.myrealtrip.com/"
+    },
+    {
+      "id": "fukuoka-raku-yufuin",
+      "destination": "후쿠오카",
+      "kind": "tour",
+      "title": "[라쿠투어] 히타·유후인·유후다케·벳푸 버스투어",
+      "price_krw": 50900,
+      "source_url": "https://www.myrealtrip.com/"
+    },
+    {
+      "id": "fukuoka-sankyu-pass",
+      "destination": "후쿠오카",
+      "kind": "transport",
+      "title": "[산큐패스] 규슈 지역의 무제한 승하차 버스 티켓 (후쿠오카 근교)",
+      "price_krw": 73652,
+      "source_url": "https://www.myrealtrip.com/"
+    }
+  ]
+}

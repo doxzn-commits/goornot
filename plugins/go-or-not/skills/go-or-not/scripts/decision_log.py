@@ -34,9 +34,14 @@ def add_entry(args):
 def table(entries):
     if not entries:
         return "저장된 결심 데이터가 없습니다."
-    lines = ["created_at | product | decision | reason | recall_condition"]
-    lines.append("-" * len(lines[0]))
+    header = "created_at | product | decision | reason | recall_condition | next_action"
+    lines = [
+        "Not-yet은 이탈 로그가 아니라 다시 부를 조건입니다.",
+        header,
+    ]
+    lines.append("-" * len(header))
     for entry in entries:
+        condition = entry.get("recall_condition", "")
         lines.append(
             " | ".join(
                 [
@@ -44,7 +49,8 @@ def table(entries):
                     entry["product"],
                     entry["decision"],
                     entry["reason"],
-                    entry.get("recall_condition", ""),
+                    condition,
+                    f"조건 충족 시 재노출: {condition}" if condition else "",
                 ]
             )
         )
@@ -52,8 +58,13 @@ def table(entries):
 
 
 def stats(entries):
-    reasons = Counter(entry["reason"] for entry in entries if entry["decision"] == "not_yet")
-    return [{"reason": reason, "count": count} for reason, count in reasons.most_common()]
+    not_yet = [entry for entry in entries if entry["decision"] == "not_yet"]
+    reasons = Counter(entry["reason"] for entry in not_yet)
+    return {
+        "total_decisions": len(entries),
+        "not_yet_count": len(not_yet),
+        "reason_counts": [{"reason": reason, "count": count} for reason, count in reasons.most_common()],
+    }
 
 
 def main():
@@ -85,8 +96,14 @@ def main():
             result = stats(read_entries())
             if args.json:
                 print(json.dumps(result, ensure_ascii=False, indent=2))
-            elif result:
-                print("\n".join(f"- {item['reason']}: {item['count']}건" for item in result))
+            elif result["not_yet_count"]:
+                lines = [
+                    f"전체 결심: {result['total_decisions']}건",
+                    f"재소환 가능한 Not-yet: {result['not_yet_count']}건",
+                    "Not-yet 이유:",
+                ]
+                lines += [f"- {item['reason']}: {item['count']}건" for item in result["reason_counts"]]
+                print("\n".join(lines))
             else:
                 print("집계할 Not-yet 데이터가 없습니다.")
     except ValueError as exc:

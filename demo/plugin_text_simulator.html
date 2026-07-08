@@ -1,0 +1,790 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Go or Not Wardrobe Mock</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: Inter, Pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --ink: #191f28;
+      --muted: #8b95a1;
+      --line: #edf0f3;
+      --soft: #f7f8fa;
+      --paper: #fff;
+      --blue: #0064ff;
+      --blue-soft: #eef5ff;
+      --mint: #00b8a9;
+      --orange: #ff7a45;
+      --shadow: 0 14px 34px rgba(25, 31, 40, .07);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--soft);
+      color: var(--ink);
+    }
+
+    button, a { font: inherit; }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      height: 58px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 24px;
+      background: rgba(255, 255, 255, .88);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(18px);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 900;
+    }
+
+    .mark {
+      width: 28px;
+      height: 28px;
+      display: grid;
+      place-items: center;
+      border-radius: 8px;
+      background: var(--blue);
+      color: white;
+      font-size: 14px;
+    }
+
+    .topbar small {
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    main {
+      width: min(1080px, calc(100vw - 28px));
+      margin: 18px auto 36px;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 320px;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .headline,
+    .entry,
+    .board,
+    .summary {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      box-shadow: var(--shadow);
+    }
+
+    .headline {
+      padding: 22px;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: 30px;
+      line-height: 1.18;
+      letter-spacing: 0;
+    }
+
+    .headline p,
+    .entry p,
+    .board p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.45;
+      font-size: 14px;
+    }
+
+    .progress-card {
+      padding: 18px;
+    }
+
+    .progress-card strong {
+      display: block;
+      margin-bottom: 10px;
+      font-size: 16px;
+    }
+
+    .track {
+      height: 9px;
+      border-radius: 999px;
+      background: #e9edf2;
+      overflow: hidden;
+    }
+
+    .fill {
+      height: 100%;
+      width: 12%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, var(--blue), var(--mint));
+      transition: width .24s ease;
+    }
+
+    .stops {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-top: 9px;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .entry {
+      margin-bottom: 14px;
+      padding: 16px;
+    }
+
+    .entry-head {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 12px;
+    }
+
+    .entry h2,
+    .board h2,
+    .summary h2 {
+      margin: 0 0 6px;
+      font-size: 18px;
+      letter-spacing: 0;
+    }
+
+    .entry-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .control {
+      min-width: 0;
+      padding: 11px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fbfcfd;
+    }
+
+    .control label {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 900;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .chip {
+      min-height: 32px;
+      padding: 7px 10px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: white;
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .chip[aria-pressed="true"],
+    .card[aria-pressed="true"] {
+      border-color: var(--blue);
+      background: var(--blue-soft);
+      box-shadow: 0 0 0 2px rgba(0, 100, 255, .08);
+    }
+
+    .go-search {
+      min-width: 132px;
+      min-height: 40px;
+      border: 0;
+      border-radius: 8px;
+      background: var(--blue);
+      color: white;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 306px;
+      gap: 14px;
+      align-items: start;
+    }
+
+    .board {
+      padding: 16px;
+    }
+
+    .board-head {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .source {
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 800;
+      text-decoration: none;
+    }
+
+    .section {
+      margin-top: 14px;
+    }
+
+    .section:first-of-type {
+      margin-top: 0;
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+
+    .section-title h3 {
+      margin: 0;
+      font-size: 15px;
+      letter-spacing: 0;
+    }
+
+    .section-title span {
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 9px;
+    }
+
+    .card {
+      min-width: 0;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: white;
+      color: var(--ink);
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .thumb {
+      position: relative;
+      aspect-ratio: 1.22 / .82;
+      background: #e9edf2;
+      overflow: hidden;
+    }
+
+    .thumb img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+    }
+
+    .tag {
+      position: absolute;
+      left: 8px;
+      top: 8px;
+      padding: 4px 7px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, .92);
+      color: var(--blue);
+      font-size: 11px;
+      font-weight: 900;
+    }
+
+    .card-body {
+      padding: 9px;
+    }
+
+    .card strong {
+      display: block;
+      min-height: 36px;
+      font-size: 14px;
+      line-height: 1.28;
+    }
+
+    .card span {
+      display: block;
+      margin-top: 5px;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.35;
+    }
+
+    .price {
+      margin-top: 7px;
+      font-size: 14px;
+      font-weight: 900;
+    }
+
+    .ref {
+      display: inline-block;
+      margin-top: 8px;
+      color: var(--blue);
+      font-size: 12px;
+      font-weight: 900;
+      text-decoration: none;
+    }
+
+    .summary {
+      position: sticky;
+      top: 72px;
+      padding: 16px;
+    }
+
+    .metric {
+      padding: 12px 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .metric:first-of-type {
+      border-top: 0;
+      padding-top: 0;
+    }
+
+    .metric span {
+      display: block;
+      margin-bottom: 5px;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 900;
+    }
+
+    .metric strong {
+      display: block;
+      font-size: 22px;
+      line-height: 1.15;
+      letter-spacing: 0;
+    }
+
+    .engine {
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 8px;
+      background: #fbfcfd;
+      border: 1px solid var(--line);
+      white-space: pre-line;
+      line-height: 1.48;
+      font-size: 13px;
+    }
+
+    .actions {
+      display: grid;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .actions button {
+      min-height: 42px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: white;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .actions .primary {
+      border-color: var(--blue);
+      background: var(--blue);
+      color: white;
+    }
+
+    .note {
+      margin-top: 10px;
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.45;
+    }
+
+    @media (max-width: 940px) {
+      .hero,
+      .layout,
+      .entry-grid {
+        grid-template-columns: 1fr;
+      }
+      .grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .summary {
+        position: static;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .topbar { padding: 0 14px; }
+      .topbar small { display: none; }
+      main { width: min(100vw - 18px, 520px); margin-top: 10px; }
+      h1 { font-size: 26px; }
+      .entry-head,
+      .board-head {
+        align-items: stretch;
+        flex-direction: column;
+      }
+      .grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="mark">G</span><span>Go or Not</span></div>
+    <small>tiny trip wardrobe engine</small>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="headline">
+        <h1>여행 갈 핑계, 옷장처럼 골라볼게요.</h1>
+        <p>예산과 휴가를 고르면 코스, 숙소, 액티비티를 조합합니다. 카드 하나를 바꿀 때마다 Go or Not 엔진의 답도 같이 바뀝니다.</p>
+      </div>
+      <div class="headline progress-card">
+        <strong id="stage">조건 입력</strong>
+        <div class="track"><div class="fill" id="fill"></div></div>
+        <div class="stops">
+          <span>조건</span><span>조합</span><span>결정</span><span>예약</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="entry" aria-label="홈페이지 입력 루트">
+      <div class="entry-head">
+        <div>
+          <h2>오늘의 탈출 조건</h2>
+          <p>홈 화면에서는 딱 이 정도만 받습니다.</p>
+        </div>
+        <button class="go-search" id="searchTrip">갈 수 있나 보기</button>
+      </div>
+      <div class="entry-grid">
+        <div class="control">
+          <label>1 나의 예산</label>
+          <div class="chips">
+            <button class="chip" data-field="budget" data-value="20" aria-pressed="false">20만원</button>
+            <button class="chip" data-field="budget" data-value="30" aria-pressed="true">30만원</button>
+            <button class="chip" data-field="budget" data-value="50" aria-pressed="false">50만원</button>
+          </div>
+        </div>
+        <div class="control">
+          <label>2 허락된 휴가</label>
+          <div class="chips">
+            <button class="chip" data-field="leave" data-value="0" aria-pressed="false">0개</button>
+            <button class="chip" data-field="leave" data-value="1" aria-pressed="true">1개</button>
+            <button class="chip" data-field="leave" data-value="2" aria-pressed="false">2개</button>
+          </div>
+        </div>
+        <div class="control">
+          <label>3 납치할 사람</label>
+          <div class="chips">
+            <button class="chip" data-field="companion" data-value="혼자" aria-pressed="false">혼자 튀기</button>
+            <button class="chip" data-field="companion" data-value="2명" aria-pressed="true">+1명</button>
+            <button class="chip" data-field="companion" data-value="물색중" aria-pressed="false">물색중</button>
+          </div>
+        </div>
+        <div class="control">
+          <label>4 타이밍</label>
+          <div class="chips">
+            <button class="chip" data-field="timing" data-value="지금" aria-pressed="false">지금</button>
+            <button class="chip" data-field="timing" data-value="모르겠음" aria-pressed="true">모르겠음</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="layout">
+      <section class="board" aria-label="코스 조합 보드">
+        <div class="board-head">
+          <div>
+            <h2>코스 옷장</h2>
+            <p>이미지/링크는 마이리얼트립 공개 페이지를 참고한 목업 seed입니다.</p>
+          </div>
+          <a class="source" href="https://www.myrealtrip.com/main/unionstay?stayType=domestic" target="_blank" rel="noreferrer">참고 페이지 열기</a>
+        </div>
+
+        <div class="section">
+          <div class="section-title"><h3>코스</h3><span>여행의 실루엣</span></div>
+          <div class="grid" id="routeGrid"></div>
+        </div>
+
+        <div class="section">
+          <div class="section-title"><h3>숙소</h3><span>오늘 입을 베이스</span></div>
+          <div class="grid" id="lodgingGrid"></div>
+        </div>
+
+        <div class="section">
+          <div class="section-title"><h3>액티비티</h3><span>포인트 아이템</span></div>
+          <div class="grid" id="activityGrid"></div>
+        </div>
+      </section>
+
+      <aside class="summary" aria-label="현재 조합 요약">
+        <h2>오늘의 착장</h2>
+        <div class="metric">
+          <span>현재 조합</span>
+          <strong id="total">0원</strong>
+        </div>
+        <div class="metric">
+          <span>예산 상태</span>
+          <strong id="margin">계산 전</strong>
+        </div>
+        <div class="metric">
+          <span>코스</span>
+          <strong id="routeName">미정</strong>
+        </div>
+        <div class="engine" id="engine"></div>
+        <div class="actions">
+          <button class="primary" id="goBtn">1 이 조합으로 Go</button>
+          <button id="saveBtn">2 가격 내려가면 알려줘</button>
+        </div>
+        <div class="note">무단 수집용 크롤러가 아니라, 공개 페이지를 참고한 발표용 목업 데이터입니다. 실제 제품에서는 공식 상품/숙소/가격 feed로 교체합니다.</div>
+      </aside>
+    </section>
+  </main>
+
+  <script>
+    const SOURCE = "https://www.myrealtrip.com/main/unionstay?stayType=domestic";
+    const state = {
+      budget: 30,
+      leave: 1,
+      companion: "2명",
+      timing: "모르겠음",
+      route: "quick",
+      lodging: "value",
+      activity: "tower",
+      stage: 12
+    };
+
+    const catalog = {
+      route: [
+        {
+          id: "quick",
+          title: "김포→제주 당일치기",
+          desc: "가볍게 튀는 하루",
+          price: 47520,
+          tag: "당일",
+          img: "https://dry7pvlp22cox.cloudfront.net/mrt-images-prod/2026/06/30/ut9Z/PIYz70VFVz.jpg",
+          href: SOURCE
+        },
+        {
+          id: "slow",
+          title: "김포→제주 1박 2일",
+          desc: "여유를 담은 여행",
+          price: 78800,
+          tag: "1박",
+          img: "https://dry7pvlp22cox.cloudfront.net/mrt-images-prod/2026/06/28/QJid/2pJJJiPaMJ.jpg",
+          href: SOURCE
+        },
+        {
+          id: "city",
+          title: "김포→부산 하루",
+          desc: "도시 산책 코스",
+          price: 44100,
+          tag: "도시",
+          img: "https://dry7pvlp22cox.cloudfront.net/mrt-images-prod/2026/07/02/cRSa/0MoS9q0EJ7.jpg",
+          href: SOURCE
+        }
+      ],
+      lodging: [
+        {
+          id: "value",
+          title: "가성비 호텔",
+          desc: "위치 좋고 잠만 자기",
+          price: 42000,
+          tag: "basic",
+          img: "https://dry7pvlp22cox.cloudfront.net/mrt-images-prod/2026/07/05/A3c6/pAIG6Sqznq.jpg",
+          href: SOURCE
+        },
+        {
+          id: "pool",
+          title: "수영장 숙소",
+          desc: "사진 남기기 좋은 룩",
+          price: 78000,
+          tag: "pool",
+          img: "https://dry7pvlp22cox.cloudfront.net/mrt-images-prod/2026/07/06/cc9K/pGt3DtWhIu.jpg",
+          href: SOURCE
+        },
+        {
+          id: "resort",
+          title: "오션 리조트",
+          desc: "예산은 쓰지만 기분 좋음",
+          price: 121140,
+          tag: "view",
+          img: "https://dry7pvlp22cox.cloudfront.net/mrt-images-prod/2026/07/07/Df0y/10mg485cHA.jpeg",
+          href: SOURCE
+        }
+      ],
+      activity: [
+        {
+          id: "tower",
+          title: "전망대 한 컷",
+          desc: "가성비 인증샷",
+          price: 1671,
+          tag: "cheap",
+          img: "https://dry7pvlp22cox.cloudfront.net/mrt-images-prod/2026/07/02/cRSa/0MoS9q0EJ7.jpg",
+          href: SOURCE
+        },
+        {
+          id: "water",
+          title: "물놀이 반나절",
+          desc: "여름 기분 내기",
+          price: 28900,
+          tag: "fun",
+          img: "https://dry7pvlp22cox.cloudfront.net/mrt-images-prod/2026/07/06/cc9K/pGt3DtWhIu.jpg",
+          href: SOURCE
+        },
+        {
+          id: "wellness",
+          title: "온천 쉬는 날",
+          desc: "휴가 티 내기",
+          price: 50900,
+          tag: "rest",
+          img: "https://dry7pvlp22cox.cloudfront.net/mrt-images-prod/2026/07/05/A3c6/pAIG6Sqznq.jpg",
+          href: SOURCE
+        }
+      ]
+    };
+
+    function won(value) {
+      return Math.round(Math.abs(value)).toLocaleString("ko-KR") + "원";
+    }
+
+    function budgetWon() {
+      return state.budget * 10000;
+    }
+
+    function selected(type) {
+      return catalog[type].find(item => item.id === state[type]);
+    }
+
+    function total() {
+      const subtotal = selected("route").price + selected("lodging").price + selected("activity").price;
+      return subtotal + Math.round(subtotal * 0.08);
+    }
+
+    function margin() {
+      return budgetWon() - total();
+    }
+
+    function statusText() {
+      return margin() >= 0 ? `여유 ${won(margin())}` : `초과 ${won(margin())}`;
+    }
+
+    function engineText(mode = "default") {
+      if (mode === "saved") {
+        return `조건 저장 완료.\n${selected("route").title} + ${selected("lodging").title} 조합이 ${Math.max(10, state.budget - 5)}만원 이하가 되면 다시 꺼낼게요.`;
+      }
+      if (mode === "go") {
+        return `예약 버튼까지 이동합니다.\n${selected("route").title}, ${selected("lodging").title}, ${selected("activity").title} 조합은 ${won(total())}이고 ${statusText()}입니다.`;
+      }
+      return `옷장에서 꺼낸 조합:\n${selected("route").title}\n+ ${selected("lodging").title}\n+ ${selected("activity").title}\n\n나의 예산 ${state.budget}만원 기준 ${statusText()}입니다.`;
+    }
+
+    function card(type, item) {
+      const button = document.createElement("button");
+      button.className = "card";
+      button.dataset.type = type;
+      button.dataset.id = item.id;
+      button.setAttribute("aria-pressed", String(state[type] === item.id));
+      button.innerHTML = `
+        <div class="thumb">
+          <img src="${item.img}" alt="${item.title}" loading="lazy">
+          <span class="tag">${item.tag}</span>
+        </div>
+        <div class="card-body">
+          <strong>${item.title}</strong>
+          <span>${item.desc}</span>
+          <div class="price">${won(item.price)}</div>
+          <a class="ref" href="${item.href}" target="_blank" rel="noreferrer">마리트 참고</a>
+        </div>
+      `;
+      button.addEventListener("click", (event) => {
+        if (event.target.closest("a")) return;
+        state[type] = item.id;
+        state.stage = Math.max(state.stage, 58);
+        render();
+      });
+      return button;
+    }
+
+    function renderCards() {
+      const targets = {
+        route: document.querySelector("#routeGrid"),
+        lodging: document.querySelector("#lodgingGrid"),
+        activity: document.querySelector("#activityGrid")
+      };
+      Object.entries(targets).forEach(([type, root]) => {
+        root.innerHTML = "";
+        catalog[type].forEach(item => root.appendChild(card(type, item)));
+      });
+    }
+
+    function render(mode) {
+      renderCards();
+      document.querySelector("#fill").style.width = state.stage + "%";
+      document.querySelector("#stage").textContent =
+        state.stage >= 100 ? "예약 도착" : state.stage >= 80 ? "결정" : state.stage >= 58 ? "조합 중" : "조건 입력";
+      document.querySelector("#total").textContent = won(total());
+      document.querySelector("#margin").textContent = statusText();
+      document.querySelector("#routeName").textContent = selected("route").title;
+      document.querySelector("#engine").textContent = engineText(mode);
+    }
+
+    document.querySelectorAll(".chip").forEach(button => {
+      button.addEventListener("click", () => {
+        const field = button.dataset.field;
+        const raw = button.dataset.value;
+        state[field] = field === "budget" || field === "leave" ? Number(raw) : raw;
+        document.querySelectorAll(`.chip[data-field="${field}"]`).forEach(chip => {
+          chip.setAttribute("aria-pressed", String(chip === button));
+        });
+        state.stage = Math.max(state.stage, 34);
+        render();
+      });
+    });
+
+    document.querySelector("#searchTrip").addEventListener("click", () => {
+      state.stage = Math.max(state.stage, 58);
+      render();
+      document.querySelector(".board").scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+
+    document.querySelector("#goBtn").addEventListener("click", () => {
+      state.stage = 100;
+      render("go");
+    });
+
+    document.querySelector("#saveBtn").addEventListener("click", () => {
+      state.stage = 86;
+      render("saved");
+    });
+
+    render();
+  </script>
+</body>
+</html>
