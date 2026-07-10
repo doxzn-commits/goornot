@@ -52,7 +52,7 @@ Codex 안에서는 타이핑을 줄여야 하므로 숫자로 답하게 합니�
 실행:
 
 ```text
-python scripts/cost_calculator.py --product osaka-3n --budget 900000
+python plugins/go-or-not/skills/go-or-not/scripts/cost_calculator.py --product osaka-3n --budget 900000
 ```
 
 보여줄 메시지:
@@ -74,7 +74,7 @@ Go를 권하지 않고, 예약 판단을 막는 현실 조건만 보여줍니다
 실행:
 
 ```text
-python scripts/companion_card.py --product osaka-3n --ask "오늘 밤까지 같이 갈지 답줘."
+python plugins/go-or-not/skills/go-or-not/scripts/companion_card.py --product osaka-3n --ask "오늘 밤까지 같이 갈지 답줘."
 ```
 
 보여줄 메시지:
@@ -99,9 +99,9 @@ python scripts/companion_card.py --product osaka-3n --ask "오늘 밤까지 같�
 실행:
 
 ```text
-python scripts/decision_log.py add --product osaka-3n --decision not_yet --reason "항공권 예산 초과" --recall_condition "항공권 19만원 이하"
-python scripts/decision_log.py list
-python scripts/decision_log.py stats
+python plugins/go-or-not/skills/go-or-not/scripts/decision_log.py add --product osaka-3n --decision not_yet --reason "항공권 예산 초과" --recall_condition "항공권 19만원 이하"
+python plugins/go-or-not/skills/go-or-not/scripts/decision_log.py list
+python plugins/go-or-not/skills/go-or-not/scripts/decision_log.py stats
 ```
 
 보여줄 메시지:

@@ -89,19 +89,19 @@ python plugins/go-or-not/skills/go-or-not/scripts/funnel_simulator.py --shown-ra
 
 상품 상세에 붙는 장면은 여기서 바로 볼 수 있습니다.
 
-[상품 상세 Decision Layer 목업](</C:/Users/carpia b/Desktop/개인/hackerton/goornot/demo/product_detail_layer.html>)
+[상품 상세 Decision Layer 목업](demo/product_detail_layer.html)
 
 Codex 플러그인의 텍스트 응답이 클릭형 여행 경로처럼 진행되는 참고 화면입니다.
 
-[플러그인 텍스트 시뮬레이터](</C:/Users/carpia b/Desktop/개인/hackerton/goornot/demo/plugin_text_simulator.html>)
+[플러그인 텍스트 시뮬레이터](demo/plugin_text_simulator.html)
 
 제품 기획서는 여기서 볼 수 있습니다.
 
-[Go or Not 제품 기획서](</C:/Users/carpia b/Desktop/개인/hackerton/goornot/docs/product_plan.md>)
+[Go or Not 제품 기획서](docs/product_plan.md)
 
 발표용 케이스는 여기서 볼 수 있습니다.
 
-[Go or Not 데모 케이스](</C:/Users/carpia b/Desktop/개인/hackerton/goornot/docs/demo_cases.md>)
+[Go or Not 데모 케이스](docs/demo_cases.md)
 
 이 목업은 실제 마이리얼트립 화면 구현이 아니라 심사용 제품 장면입니다. 핵심은 "챗봇이 질문에 답한다"가 아니라 "예약 버튼 직전의 마지막 브레이크를 처리한다"는 흐름입니다.
 
@@ -112,6 +112,14 @@ Codex 플러그인의 텍스트 응답이 클릭형 여행 경로처럼 진행�
 1. 이 폴더를 Codex 작업 폴더로 엽니다.
 2. Codex 앱을 재시작합니다.
 3. Plugins 화면에서 `Personal` marketplace의 `go-or-not`을 설치합니다.
+
+## 검증
+
+공개 전에는 루트 폴더에서 smoke test를 한 번 돌립니다.
+
+```powershell
+python plugins/go-or-not/skills/go-or-not/scripts/smoke_test.py
+```
 
 ## 데모 명령
 
@@ -201,3 +209,7 @@ Not-yet은 이탈 로그가 아니라 다시 부를 조건입니다.
 ## 현재 한계
 
 현재는 Codex 플러그인 MVP입니다. 실제 예약률 KPI를 검증하려면 마이리얼트립 상품 상세/찜/장바구니 이벤트와 연결하고, 실제 상품 가격/쿠폰/포인트/가격 히스토리를 써야 합니다.
+
+## 공개 저장소 주의
+
+이 저장소에는 API 키나 개인정보가 필요 없습니다. 공개 시에도 `.go-or-not/`, `.env*`, `__pycache__/`, `*.pyc`, 실행 로그는 커밋하지 않습니다.
